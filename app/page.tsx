@@ -6,7 +6,7 @@ export default function Home() {
       <MapComponent />
       <a 
         className="github-fork-ribbon" 
-        href="https://github.com/watergis/mapbox-gl-elevation" 
+        href="https://github.com/call-Umarfarooq/map-gl.git" 
         data-ribbon="Fork me on GitHub" 
         title="Fork me on GitHub"
       >
