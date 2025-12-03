@@ -9,12 +9,14 @@
     "css"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "eslint lib/**/*.ts",
+    "dev": "next dev",
+    "build": "npm run build:lib && npm run build:next",
+    "build:lib": "tsc --project tsconfig.lib.json && webpack --mode production --config webpack.config.js",
+    "build:next": "next build",
+    "start": "next start",
+    "lint": "next lint && eslint lib/**/*.ts",
     "lint:fix": "eslint --fix lib/**/*.ts",
-    "build": "tsc && webpack --mode production --config webpack.config.js",
-    "dev": "webpack serve --mode development --open --hot --inline --config webpack.config.js",
-    "deploy": "gh-pages -d example -m 'deploy to gh-pages'"
+    "deploy": "gh-pages -d out -m 'deploy to gh-pages'"
   },
   "keywords": [
     "mapbox",
@@ -24,22 +26,26 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/watergis/mapbox-gl-elevation.git"
+    "url": "git+https://github.com/call-Umarfarooq/map-gl.git"
   },
   "author": "Jin IGARASHI",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/watergis/mapbox-gl-elevation/issues"
+    "url": "https://github.com/call-Umarfarooq/map-gl/issues"
   },
-  "homepage": "https://github.com/watergis/mapbox-gl-elevation#readme",
+  "homepage": "https://github.com/call-Umarfarooq/map-gl#readme",
   "devDependencies": {
     "@types/mapbox-gl": "^1.13.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
     "@typescript-eslint/eslint-plugin": "^4.18.0",
     "@typescript-eslint/parser": "^4.18.0",
     "css-loader": "^5.0.1",
     "es6-promise": "^4.2.8",
     "eslint": "^7.22.0",
     "eslint-config-airbnb-base": "^14.2.1",
+    "eslint-config-next": "^16.0.6",
     "eslint-plugin-import": "^2.22.1",
     "gh-pages": "^3.2.0",
     "path": "^0.12.7",
@@ -53,6 +59,9 @@
   "dependencies": {
     "@turf/distance": "^6.2.0",
     "@watergis/terrain-rgb": "^1.1.5",
-    "mapbox-gl": "^1.13.1"
+    "mapbox-gl": "^1.13.1",
+    "next": "^16.0.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   }
 }
